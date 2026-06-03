@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:3000/api/v1";
+const BASE_URL = "https://todo-pf9u.onrender.com/api/v1";
 
 const todosDiv = document.getElementById("todos");
 
