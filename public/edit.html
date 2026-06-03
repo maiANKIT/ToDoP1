@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Task</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<div class="create-page">
+
+    <div class="form-card">
+
+        <h1>Edit Task</h1>
+
+        <form id="editForm">
+
+            <input
+                type="text"
+                id="title"
+                placeholder="Task Title"
+                required
+            >
+
+            <textarea
+                id="description"
+                placeholder="Task Description"
+                required
+            ></textarea>
+
+            <button type="submit">
+                Update Task
+            </button>
+
+        </form>
+
+        <a href="/">← Back Home</a>
+
+    </div>
+
+</div>
+
+<script>
+
+const BASE_URL = "http://localhost:3000/api/v1";
+
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+async function loadTodo(){
+
+    const response =
+    await fetch(`${BASE_URL}/getTodos/${id}`);
+
+    const result = await response.json();
+
+    document.getElementById("title").value =
+    result.data.title;
+
+    document.getElementById("description").value =
+    result.data.description;
+}
+
+document.getElementById("editForm")
+.addEventListener("submit", async(e)=>{
+
+    e.preventDefault();
+
+    await fetch(
+        `${BASE_URL}/updateTodo/${id}`,
+        {
+            method:"PUT",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify({
+                title: document.getElementById("title").value,
+                description: document.getElementById("description").value
+            })
+        }
+    );
+
+    window.location.href="/";
+});
+
+loadTodo();
+
+</script>
+
+</body>
+</html>

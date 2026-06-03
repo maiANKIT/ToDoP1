@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Task</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<div class="create-page">
+
+    <div class="form-card">
+
+        <h1>Create New Task</h1>
+
+        <form id="todoForm">
+
+            <input
+                type="text"
+                id="title"
+                placeholder="Task Title"
+                required
+            >
+
+            <textarea
+                id="description"
+                placeholder="Task Description"
+                required
+            ></textarea>
+
+            <button type="submit">
+                Create Task
+            </button>
+
+        </form>
+
+        <a href="/">← Back Home</a>
+
+    </div>
+
+</div>
+
+<script>
+
+const form = document.getElementById("todoForm");
+
+form.addEventListener("submit", async (e)=>{
+
+    e.preventDefault();
+
+    const title =
+    document.getElementById("title").value;
+
+    const description =
+    document.getElementById("description").value;
+
+    await fetch(
+        "http://localhost:3000/api/v1/createToDo",
+        {
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify({
+                title,
+                description
+            })
+        }
+    );
+
+    window.location.href="/";
+});
+
+</script>
+
+</body>
+</html>
